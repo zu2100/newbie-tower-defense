@@ -10,8 +10,8 @@ msg('초록색 「동의한다」가 들어 있는 컵을 기억하세요. 잠�
 function locate(el,p){el.style.left='calc('+((p+.5)*100/count)+'% - 42px)'}
 for(let i=0;i<count;i++){
  const wrap=document.createElement('button');wrap.type='button';wrap.className='shell-wrap';wrap.disabled=true;
- wrap.setAttribute('aria-label',(i+1)+'번 컵');
- wrap.innerHTML='<span class="shell-top"></span><span class="shell-body"></span><span class="shell-label">컵 '+(i+1)+'</span>';
+ wrap.setAttribute('aria-label','컵 선택');
+ wrap.innerHTML='<span class="shell-top"></span><span class="shell-body"></span>';
  if(i===lucky){const ball=document.createElement('span');ball.className='shell-ball';ball.textContent='동의한다';wrap.append(ball)}
  locate(wrap,i);a.append(wrap);cups.push(wrap);
  wrap.addEventListener('click',()=>{
@@ -36,7 +36,7 @@ shellLater(()=>{
   if(r!==6)return;
   if(turn>=shuffles){
    ready=true;cups.forEach(c=>c.disabled=false);
-   cups.forEach((c,i)=>c.setAttribute('aria-label','움직임이 끝난 '+(positions[i]+1)+'번째 위치 컵'));
+   cups.forEach(c=>c.setAttribute('aria-label','컵 선택'));
    msg('섞기 완료! 「동의한다」가 숨겨진 컵을 선택하세요. (기회 1번)');
    return;
   }
